@@ -73,6 +73,10 @@ Discord installation is modified.
 - Regular Discord (Electron) is not modified - it is only closed and reopened if it was running.
 - Hooks are resolved structurally, so minor Discord updates usually keep working.
 
+## Credits
+
+- [99f9/PhoenixStereo](https://github.com/99f9/PhoenixStereo) - original project. Its overlay UI was used as a reference and has been redesigned for DPS.
+
 ## Links
 
 - Discord: https://discord.gg/CVN2e4H54A
