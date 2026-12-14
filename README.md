@@ -18,14 +18,20 @@ True stereo microphone for Discord Phoenix on Windows.
 
 ---
 
-Discord captures your microphone in mono even when the input device has two
-channels. **DPS** is a small native add-on that hooks Discord's media engine in
-memory, keeps capture at 2 channels and sends Opus in stereo. Nothing in the
-Discord installation is modified.
+**DPS** is a small native add-on for **Discord Phoenix** that keeps your
+microphone in real 2-channel stereo all the way to Opus, instead of the mono
+downmix Discord normally produces.
 
 ## Preview
 
 ![DPS overlay](assets/overlay.png)
+
+## The problem
+
+Discord always captures the microphone as a single channel - even when the
+input device has two. A stereo interface, a mixer, or a DAW chain gets folded
+down to mono, and the stereo image is lost for music, instruments, ASMR and
+any stereo effect.
 
 ## What it does
 
@@ -69,11 +75,42 @@ Discord installation is modified.
 | `?` | Built-in help page |
 | `−` / `×` | Collapse to a small badge / hide |
 
+## FAQ
+
+**Does it modify Discord?**
+No. DPS works in memory only - no Discord file is patched, and no network or
+account access is involved.
+
+**Does it work with normal Discord?**
+No. It targets **Discord Phoenix** (the new client). Regular Electron Discord
+is left alone - DPS only closes and reopens it if it was running.
+
+**Do my friends need it too?**
+No. Only the sender needs DPS. Listeners hear stereo if their device and
+headset support it.
+
+**Why is my meter flat?**
+The input is mono. Set the Windows recording device to 2 channels / 48 kHz
+(or route a stereo signal through a virtual mixer), then rejoin voice.
+
+**Will it survive Discord updates?**
+Usually. Hooks are resolved structurally, so minor updates keep working. If a
+big update breaks it, a DPS update is needed.
+
+## Troubleshooting
+
+- **Overlay not visible** - press `Alt+Shift+S`, make sure Discord Phoenix is
+  running, then run `DPS.exe` again.
+- **No stereo** - check the Windows device is 2ch/48 kHz, Input Profile is
+  `Custom`, and noise suppression / echo cancellation / AGC are off.
+- **Discord won't start after using DPS** - close all Discord windows, then run
+  `DPS.exe` again. To disable injection completely, create an empty file named
+  `disable_hook` in `%LocalAppData%\PhoenixStereo`.
+
 ## Notes
 
 - Only Discord's audio path is touched. The UI and other Discord features are left alone.
 - Regular Discord (Electron) is not modified - it is only closed and reopened if it was running.
-- Hooks are resolved structurally, so minor Discord updates usually keep working.
 
 ## Credits
 
