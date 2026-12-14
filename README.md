@@ -6,6 +6,10 @@ Discord captures your microphone in mono even when the input device has two
 channels. DPS hooks the media engine in memory, keeps capture at 2 channels and
 sends Opus in stereo. Nothing in the Discord installation is modified.
 
+## Preview
+
+![DPS overlay](assets/overlay.png)
+
 ## Supported
 
 - **Discord Phoenix** (the new Discord client): Stable, PTB, Canary and Development
