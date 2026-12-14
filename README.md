@@ -1,4 +1,4 @@
-# DPS
+﻿# DPS
 
 Stereo microphone for **Discord Phoenix** on Windows.
 
@@ -13,7 +13,7 @@ sends Opus in stereo. Nothing in the Discord installation is modified.
 
 ## Download and use
 
-1. Get `DPS.exe` from the [Releases](https://github.com/Kamar-Musik-Studio/DPS-Releases/releases) page.
+1. Get `DPS.exe` from the [Releases](https://github.com/Kamar-Musik-Studio/DPS/releases) page.
 2. Run it and accept the UAC prompt. It closes the running Discord clients, installs the payload, injects, and reopens the same clients.
 3. In Discord, open Settings -> Voice & Video and set:
    - Input Profile: `Custom`
