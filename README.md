@@ -51,7 +51,9 @@ any stereo effect.
 
 1. Get `DPS.exe` from the **[Releases](https://github.com/Kamar-Musik-Studio/DPS/releases)** page.
 2. Run it and accept the UAC prompt. It closes the running Discord clients, installs the payload, injects, and reopens the same clients.
-3. In Discord, open **Settings → Voice & Video**:
+3. In Discord, open **Settings → Voice & Video**. DPS already bypasses Discord's
+   own audio processing, so the important one is the input profile - the rest
+   matters only if you turn that bypass off:
 
    | Setting | Value |
    | --- | --- |
@@ -101,8 +103,9 @@ big update breaks it, a DPS update is needed.
 
 - **Overlay not visible** - press `Alt+Shift+S`, make sure Discord Phoenix is
   running, then run `DPS.exe` again.
-- **No stereo** - check the Windows device is 2ch/48 kHz, Input Profile is
-  `Custom`, and noise suppression / echo cancellation / AGC are off.
+- **No stereo** - check the Windows recording device is 2ch/48 kHz and Input
+  Profile is `Custom`. If you disabled the APM bypass, also turn noise
+  suppression / echo cancellation / AGC off.
 - **Discord won't start after using DPS** - close all Discord windows, then run
   `DPS.exe` again. To disable injection completely, create an empty file named
   `disable_hook` in `%LocalAppData%\PhoenixStereo`.
