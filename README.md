@@ -44,3 +44,8 @@ See [CHANGELOG.md](CHANGELOG.md).
 ## License
 
 MIT
+
+## Links
+
+- Discord: https://discord.gg/CVN2e4H54A
+- GitHub: https://github.com/Kamar-Musik-Studio
