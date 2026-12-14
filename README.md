@@ -1,10 +1,11 @@
 ﻿# DPS
 
-Stereo microphone for **Discord Phoenix** on Windows.
+**DPS** stands for **D**iscord **P**hoenix **S**tereo - the stereo microphone fix for **Discord Phoenix** on Windows.
 
-Discord captures your microphone in mono even when the input device has two
-channels. DPS hooks the media engine in memory, keeps capture at 2 channels and
-sends Opus in stereo. Nothing in the Discord installation is modified.
+DPS is a small native add-on that runs inside Discord's media engine. Discord
+captures your microphone in mono even when the input device has two channels;
+DPS keeps capture at 2 channels and sends Opus in stereo. Nothing in the
+Discord installation is modified.
 
 ## Preview
 
