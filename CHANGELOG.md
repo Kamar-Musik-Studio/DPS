@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.2.1 - 2026-12-15
+
+### Removed
+- Unused 4x oversampling and soft-saturation stages (dead code, no behaviour change).
+
 ## v1.2.0 - 2026-12-15
 
 ### Added
