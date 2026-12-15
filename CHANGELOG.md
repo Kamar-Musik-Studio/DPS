@@ -1,5 +1,19 @@
 # Changelog
 
+## v1.4.0 - 2026-12-15
+
+### Added
+- EQ page: interactive frequency-response curve with unlimited bands (click to add, drag to move, remove the last band).
+- Compressor page with threshold / ratio / attack / release / makeup steppers.
+- EQ and COMP buttons show an indicator when the effect is enabled.
+- `eq_enabled`, `eq_bands` and `comp_*` config options.
+
+### Changed
+- Audio-thread FX flags are lock-free, and EQ/compressor changes apply immediately (no re-toggle needed).
+
+### Removed
+- VST2 hosting prototype (EQ and compressor are the useful parts).
+
 ## v1.3.3 - 2026-12-15
 
 ### Fixed
