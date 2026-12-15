@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.3.3 - 2026-12-15
+
+### Fixed
+- One-click update now shows download progress (%) and requests Administrator through UAC before applying, instead of silently stalling.
+
 ## v1.3.2 - 2026-12-15
 
 ### Added
