@@ -1,19 +1,41 @@
 # Changelog
 
+## v1.2.0 - 2026-12-15
+
+### Added
+- AEC (acoustic echo cancellation) option: adaptive filter with a speaker-loopback reference, automatic delay estimation and double-talk detection.
+- True-peak look-ahead limiter (-1 dBTP ceiling) plus a limiter on/off switch.
+- 4x oversampling option for non-linear processing.
+- Soft saturation option.
+- Built-in help page (`?`) explaining every switch.
+- APM bypass is now ON by default: raw, full-band audio out of the box.
+
+### Changed
+- Overlay redesigned: slim portrait L/R meters, switches (`LIMIT` / `AEC` / `CBR-VBR`), gain slider with presets.
+- Colour theme matches the KM Studio icon.
+- Every switch starts OFF on a fresh install; your choices are remembered in the INI.
+
+### Fixed
+- Stereo guard now handles both 10 ms and 20 ms frames.
+- TRUE STEREO verdict uses a level-independent L/R ratio (no longer changes with gain).
+- Click-free gain ramping, and no mutex locks on the audio thread.
+- Automatic log rotation at 512 KB.
+
+### Compatibility
+- Discord Phoenix Stable, PTB and Canary (latest builds).
+
 ## v1.1.0 - 2026-12-15
 
 ### Added
 - Single-file launcher: detects running Discord clients, injects, reopens the same clients (multi client safe).
-- New compact overlay: slim L/R meters, `LIMIT` / `ECHO` / `CBR-VBR` switches, gain slider + presets, built-in help page.
+- Compact overlay with L/R meters, toggles and a gain slider.
 - Toast mode for transient status messages.
-- Colour theme matching the KM Studio icon.
-- True-peak look-ahead limiter option (-1 dBTP ceiling).
 - Optional APM bypass for fully raw full-band audio.
 
 ### Fixed
-- Stereo guard improvements for both 10 ms and 20 ms frames.
-- Click-free gain ramping when moving the slider.
-- TRUE STEREO verdict uses a level-independent L/R ratio (no longer changes with gain).
+- Stereo guard improvements.
+- Click-free gain ramping.
+- Level-independent TRUE STEREO verdict.
 - Automatic log rotation at 512 KB.
 
 ### Compatibility
