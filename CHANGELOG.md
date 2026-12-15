@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.3.1 - 2026-12-15
+
+### Changed
+- L/R meters now use mixer-style segments: teal at low level, amber in the middle, red at clip.
+
 ## v1.3.0 - 2026-12-15
 
 ### Added
