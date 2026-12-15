@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.3.2 - 2026-12-15
+
+### Added
+- One-click update inside the overlay: when a newer release exists, clicking the update line downloads the new `DPS.exe` and runs it. The launcher then closes Discord, replaces the payload and reopens Discord automatically.
+
 ## v1.3.1 - 2026-12-15
 
 ### Changed
