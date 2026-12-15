@@ -1,5 +1,14 @@
 # Changelog
 
+## v1.3.0 - 2026-12-15
+
+### Added
+- Built-in update checker: the overlay shows the current version, checks the latest DPS release on GitHub and offers an update link (you can always stay on the current version).
+- `check_updates` config option (default on).
+
+### Removed
+- The unused echo-expander stage (`echo_cancel`); AEC is the only echo feature now.
+
 ## v1.2.2 - 2026-12-15
 
 ### Removed
