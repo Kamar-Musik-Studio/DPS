@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.2.2 - 2026-12-15
+
+### Removed
+- The unused FFT spectrum analyser that was still computed on every audio frame (lower CPU, no audible change).
+
 ## v1.2.1 - 2026-12-15
 
 ### Removed
