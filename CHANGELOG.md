@@ -1,5 +1,21 @@
 # Changelog
 
+## v1.5.2 - 2026-12-19
+
+### Added
+- UPDATE hot-swaps DPS inside the running Discord: the new DLL loads in-process, with no Discord restart and no admin prompt; you only rejoin voice. Releases now also ship `phoenix_stereo_hook.dll` for this. Without that asset the old full-installer path is used.
+- The help page shows the current switch states.
+
+### Changed
+- The LIMIT switch is now the true-peak limiter; the hidden `true_peak` setting is gone.
+- Overlay meters refresh every 16 ms with a shorter release, so they follow the voice with less delay, and the status chip returns to STANDBY by itself when you stop talking.
+
+### Performance
+- The APM detour no longer takes a lock on the audio thread.
+- AEC filter math is vectorised (contiguous history, 8-way accumulators).
+- EQ and compressor skip work when disabled; the compressor avoids per-sample log/pow below threshold.
+- The overlay reuses its back buffer and only repaints when something visible changes.
+
 ## v1.5.1 - 2026-12-18
 
 ### Fixed
