@@ -1,0 +1,35 @@
+name: Announce release on Discord
+
+on:
+  release:
+    types: [published]
+
+permissions: {}
+
+jobs:
+  announce:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Post the release to the Discord webhook
+        env:
+          WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+          NAME: ${{ github.event.release.name }}
+          TAG: ${{ github.event.release.tag_name }}
+          URL: ${{ github.event.release.html_url }}
+          BODY: ${{ github.event.release.body }}
+        run: |
+          set -euo pipefail
+          if [ -z "${WEBHOOK}" ]; then
+            echo "DISCORD_WEBHOOK secret is not set; skipping."
+            exit 0
+          fi
+          icon="https://raw.githubusercontent.com/Kamar-Musik-Studio/DPS/main/assets/icon.png"
+          payload=$(jq -n \
+            --arg title "${NAME:-$TAG}" \
+            --arg url "$URL" \
+            --arg desc "$BODY" \
+            --arg tag "$TAG" \
+            --arg icon "$icon" \
+            '{username: "DPS Update", avatar_url: $icon, allowed_mentions: {parse: []}, embeds: [{author: {name: ("DPS · " + $tag), url: $url, icon_url: $icon}, title: $title, url: $url, description: ($desc[0:3800]), color: 16734751, thumbnail: {url: $icon}, footer: {text: "KM Studio · DPS"}}]}')
+          curl -fsS -H "Content-Type: application/json" -d "$payload" "${WEBHOOK}?wait=true"
+          echo "Release announced."
