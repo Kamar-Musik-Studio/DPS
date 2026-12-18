@@ -1,5 +1,13 @@
 # Changelog
 
+## v1.5.1 - 2026-12-18
+
+### Fixed
+- The overlay update line did not respond to clicks: its clickable area sat under the EQ / COMP buttons. It now covers the text, so the one-click update works.
+
+### Notes
+- Installs on v1.4.0 and v1.5.0 cannot update by clicking, because their overlay has the bug. Run the new `DPS.exe` once manually. After that, the update line works.
+
 ## v1.5.0 - 2026-12-18
 
 ### Added
