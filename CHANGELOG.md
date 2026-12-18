@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.5.5 - 2026-12-19
+
+### Added
+- The update check now repeats every 15 minutes while Discord runs, so a new release appears in the overlay without restarting Discord; the UPDATE line and download progress repaint on their own.
+- When the overlay is collapsed, a newly detected update shows as a toast on the pill.
+
 ## v1.5.4 - 2026-12-19
 
 ### Changed
