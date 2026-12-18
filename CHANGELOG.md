@@ -1,5 +1,15 @@
 # Changelog
 
+## v1.6.0 - 2026-12-19
+
+### Added
+- EQ editor: select a band on the curve, change its type (peak / low shelf / high shelf / low pass / high pass), gain and Q, double-click a dot to delete it, and apply presets (Flat, Vokal, Bass, Podcast, Musik).
+- Compressor presets (Vokal, Musik, Agresif, Ringan) and a live gain-reduction meter.
+- AEC: supports float, 16-bit, packed 24-bit and 32-bit integer loopback formats (including `WAVE_FORMAT_EXTENSIBLE`), resamples non-48 kHz devices, and reconnects automatically when the default playback device changes.
+
+### Notes
+- AEC still follows the default playback device; there is no per-device picker yet.
+
 ## v1.5.5 - 2026-12-19
 
 ### Added
