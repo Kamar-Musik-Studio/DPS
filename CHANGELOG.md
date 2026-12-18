@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.6.2 - 2026-12-19
+
+### Changed
+- The in-app update check now polls the releases Atom feed every 30 seconds instead of the REST API every 15 minutes, so a new release shows up within seconds without hitting GitHub's anonymous API rate limit.
+
 ## v1.6.1 - 2026-12-19
 
 ### Fixed
