@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.6.1 - 2026-12-19
+
+### Fixed
+- High-shelf EQ bands were unstable (wrong sign in one RBJ coefficient), which could explode into NaN/Inf and mute the microphone permanently once the EQ was enabled and a band changed.
+- The EQ now clears a channel's filter state if it ever becomes non-finite, so a blown filter can no longer poison the whole stream.
+
 ## v1.6.0 - 2026-12-19
 
 ### Added
