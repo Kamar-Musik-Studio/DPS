@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.5.3 - 2026-12-19
+
+### Changed
+- Removed the status text chip ("TRUE STEREO" / "STANDBY") from the overlay header on request; the status colour still shows as the thin line on top of the header.
+
 ## v1.5.2 - 2026-12-19
 
 ### Added
