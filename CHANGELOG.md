@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.5.4 - 2026-12-19
+
+### Changed
+- Redesigned the overlay help page: one card per control with an ON/OFF pill, a state-coloured accent bar and a page title.
+
 ## v1.5.3 - 2026-12-19
 
 ### Changed
