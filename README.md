@@ -11,16 +11,17 @@ True stereo microphone for Discord Phoenix on Windows.
 [![Platform](https://img.shields.io/badge/platform-Windows%20x64-FF5A1F?style=flat-square)](#)
 [![Discord](https://img.shields.io/badge/Discord-Phoenix-5865F2?style=flat-square&logo=discord&logoColor=white)](#)
 [![Codec](https://img.shields.io/badge/Opus-stereo%20384k-FF5A1F?style=flat-square)](#)
-[![License](https://img.shields.io/badge/license-MIT-8C8C8C?style=flat-square)](LICENSE)
+[![License](https://img.shields.io/badge/license-MIT-8C8C8C?style=flat-square)](#)
 [![Server](https://img.shields.io/badge/Discord-join%20server-5865F2?style=flat-square&logo=discord&logoColor=white)](https://discord.gg/CVN2e4H54A)
 
 </div>
 
 ---
 
-**DPS** is a small native add-on for **Discord Phoenix** that keeps your
-microphone in real 2-channel stereo all the way to Opus, instead of the mono
-downmix Discord normally produces.
+**DPS** is a native add-on for **Discord Phoenix** that keeps your microphone
+in real 2-channel stereo all the way to Opus, instead of the mono downmix
+Discord normally produces. It ships with a docked ember-themed overlay that
+also hosts a parametric EQ, a compressor, gain and limiter controls.
 
 ## Preview
 
@@ -37,8 +38,13 @@ any stereo effect.
 
 - Keeps microphone capture stereo (2 channels, 48 kHz)
 - Sends stereo Opus at a configurable bitrate (384 kbps by default)
-- Optional true-peak limiter, echo suppression and APM bypass
-- Small overlay with L/R meters, toggles and a gain slider
+- True-peak limiter (`LIMIT`), acoustic echo canceller (`AEC`) and APM bypass
+- Parametric EQ: peak / low shelf / high shelf / low pass / high pass, editable
+  gain and Q, presets
+- Compressor with presets and a live gain-reduction meter
+- Built-in gain boost (-12 to +30 dB)
+- Docked overlay with live L/R meters, `Alt+Shift+S` to show or hide
+- Updates itself in place - no Discord restart since v1.6.1
 
 ## Supported
 
@@ -65,15 +71,25 @@ any stereo effect.
 
 4. Join (or rejoin) a voice channel. `Alt+Shift+S` shows or hides the overlay.
 
+### Updating
+
+When a newer release exists, the overlay footer shows
+`UPDATE vX.Y.Z - klik untuk pasang`. Click it and DPS replaces itself in place:
+Discord stays open (v1.6.1 and newer) and you only rejoin voice. Releases
+before v1.6.1 restart Discord once.
+
 ## Overlay controls
 
 | Control | What it does |
 | --- | --- |
 | L / R meters | Move only when real stereo separation is detected. Flat = mono. |
-| `LIMIT` | Soft limiter, prevents harsh clipping |
-| `AEC` | Echo cancellation (experimental) |
+| `LIMIT` | True-peak lookahead limiter (inter-sample safe) |
+| `AEC` | Acoustic echo cancellation using the speaker loopback |
 | `CBR 384k` / `VBR 64-384k` | Constant or variable bitrate |
 | `GAIN` slider + presets | Send volume (-12 to +30 dB) |
+| `EQ` | EQ page: click the curve to add a band, click a dot to select it, edit type / gain / Q, apply presets |
+| `COMP` | Compressor page: threshold, ratio, attack, release, makeup, presets, GR meter |
+| `UPDATE` line | Appears when a newer release exists; installs in place |
 | `?` | Built-in help page |
 | `−` / `×` | Collapse to a small badge / hide |
 
@@ -99,6 +115,10 @@ The input is mono. Set the Windows recording device to 2 channels / 48 kHz
 Usually. Hooks are resolved structurally, so minor updates keep working. If a
 big update breaks it, a DPS update is needed.
 
+**Do I have to close Discord to update DPS?**
+No since v1.6.1. Click the `UPDATE` line in the overlay: the new DLL loads into
+the running Discord. Rejoin voice afterwards to re-create the encoder.
+
 ## Troubleshooting
 
 - **Overlay not visible** - press `Alt+Shift+S`, make sure Discord Phoenix is
@@ -114,10 +134,6 @@ big update breaks it, a DPS update is needed.
 
 - Only Discord's audio path is touched. The UI and other Discord features are left alone.
 - Regular Discord (Electron) is not modified - it is only closed and reopened if it was running.
-
-## Credits
-
-- [99f9/PhoenixStereo](https://github.com/99f9/PhoenixStereo) - original project. Its overlay UI was used as a reference and has been redesigned for DPS.
 
 ## Links
 
