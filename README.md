@@ -8,9 +8,9 @@
 
 True stereo microphone for Discord Phoenix on Windows.
 
-[![Platform](https://img.shields.io/badge/platform-Windows%20x64-1DE9B6?style=flat-square)](#)
+[![Platform](https://img.shields.io/badge/platform-Windows%20x64-FF5A1F?style=flat-square)](#)
 [![Discord](https://img.shields.io/badge/Discord-Phoenix-5865F2?style=flat-square&logo=discord&logoColor=white)](#)
-[![Codec](https://img.shields.io/badge/Opus-stereo%20384k-1DE9B6?style=flat-square)](#)
+[![Codec](https://img.shields.io/badge/Opus-stereo%20384k-FF5A1F?style=flat-square)](#)
 [![License](https://img.shields.io/badge/license-MIT-8C8C8C?style=flat-square)](LICENSE)
 [![Server](https://img.shields.io/badge/Discord-join%20server-5865F2?style=flat-square&logo=discord&logoColor=white)](https://discord.gg/CVN2e4H54A)
 
@@ -71,7 +71,7 @@ any stereo effect.
 | --- | --- |
 | L / R meters | Move only when real stereo separation is detected. Flat = mono. |
 | `LIMIT` | Soft limiter, prevents harsh clipping |
-| `ECHO` | Light echo suppression |
+| `AEC` | Echo cancellation (experimental) |
 | `CBR 384k` / `VBR 64-384k` | Constant or variable bitrate |
 | `GAIN` slider + presets | Send volume (-12 to +30 dB) |
 | `?` | Built-in help page |

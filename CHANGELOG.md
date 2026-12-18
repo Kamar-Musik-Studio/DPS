@@ -1,5 +1,16 @@
 # Changelog
 
+## v1.5.0 - 2026-12-18
+
+### Added
+- New DPS logo: an ember tile with a speaker disc. It is the `DPS.exe` icon and the mark in the overlay header.
+
+### Changed
+- Overlay redesigned in the KM Studio ember theme: warm charcoal surfaces, ember accent, tinted status chip and LED switches.
+- Footer is separated from the controls, and the L/R meters use one ember → amber → red ramp.
+- Gain value and presets follow the ember accent (red above +15 dB).
+- Visual change only: the audio path, hook and config are unchanged.
+
 ## v1.4.0 - 2026-12-15
 
 ### Added
