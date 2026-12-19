@@ -41,9 +41,10 @@ any stereo effect.
 - Parametric EQ: peak / low shelf / high shelf / low pass / high pass, editable
   gain and Q, presets
 - Compressor with presets and a live gain-reduction meter
-- Built-in gain boost (-12 to +30 dB)
+- Built-in gain boost (-12 to +30 dB) and a balance monitor (L · stereo · R)
+  to test each side
 - Docked overlay with live L/R meters, `Alt+Shift+S` to show or hide
-- Updates itself in place - no Discord restart since v1.6.1
+- Updates itself in place - no Discord restart since v1.5.2
 
 ## Supported
 
@@ -73,8 +74,8 @@ research notes and what a port would take.
 
 When a newer release exists, the overlay footer shows
 `UPDATE vX.Y.Z - klik untuk pasang`. Click it and DPS replaces itself in place:
-Discord stays open (v1.6.1 and newer) and you only rejoin voice. Releases
-before v1.6.1 restart Discord once.
+Discord stays open (v1.5.2 and newer) and you only rejoin voice. Older installs
+restart Discord once.
 
 ## Overlay controls
 
@@ -85,6 +86,7 @@ before v1.6.1 restart Discord once.
 | `AEC` | Acoustic echo cancellation using the speaker loopback |
 | `CBR 384k` / `VBR 64-384k` | Constant or variable bitrate |
 | `GAIN` slider + presets | Send volume (-12 to +30 dB) |
+| Balance slider | Attenuates the opposite side; `KIRI` / `KANAN` percent readout. Double click resets to stereo |
 | `EQ` | EQ page: click the curve to add a band, click a dot to select it, edit type / gain / Q, apply presets |
 | `COMP` | Compressor page: threshold, ratio, attack, release, makeup, presets, GR meter |
 | `UPDATE` line | Appears when a newer release exists; installs in place |
@@ -114,7 +116,8 @@ Usually. Hooks are resolved structurally, so minor updates keep working. If a
 big update breaks it, a DPS update is needed.
 
 **Do I have to close Discord to update DPS?**
-No since v1.6.1. Click the `UPDATE` line in the overlay: the new DLL loads into
+No since v1.5.2. The overlay detects new releases by itself while Discord runs
+and the `UPDATE` line appears within seconds. Click it: the new DLL loads into
 the running Discord. Rejoin voice afterwards to re-create the encoder.
 
 ## Troubleshooting
