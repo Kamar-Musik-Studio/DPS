@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.7.5 - 2026-12-19
+
+### Changed
+- The startup cleanup now removes every versioned hook copy and `.old` backup, not only older ones: `phoenix_stereo_hook.dll` is the only hook file kept. Copies still in use by a running process are skipped until the next start.
+
 ## v1.7.4 - 2026-12-19
 
 ### Changed
