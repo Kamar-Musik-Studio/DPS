@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.7.6 - 2026-12-19
+
+### Changed
+- The in-app update check now runs every 10 seconds (was 30), and the sleep step was fixed so a short interval can never turn into a busy loop.
+
 ## v1.7.5 - 2026-12-19
 
 ### Changed
