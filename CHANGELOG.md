@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.7.0 - 2026-12-19
+
+### Added
+- Input monitor slider in the overlay (L · stereo · R): hear only the left or only the right microphone channel on both ears to test the stereo signal. Double-click resets it to stereo. Saved as `input_channel` in the INI.
+
 ## v1.6.2 - 2026-12-19
 
 ### Changed
