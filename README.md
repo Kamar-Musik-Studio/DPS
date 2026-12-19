@@ -51,6 +51,9 @@ any stereo effect.
 | Client | **Discord Phoenix** - Stable, PTB, Canary, Development |
 | OS | Windows 10 / 11 x64 |
 
+macOS and Linux are not supported yet. See [PORTING.md](PORTING.md) for the
+research notes and what a port would take.
+
 ## Download and use
 
 1. Get `DPS.exe` from the **[Releases](https://github.com/Kamar-Musik-Studio/DPS/releases)** page.

@@ -3,6 +3,7 @@
 !.gitignore
 !README.md
 !CHANGELOG.md
+!PORTING.md
 !assets/
 !assets/*.png
 !.github/
