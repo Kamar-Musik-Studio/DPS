@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.9.1 - 2026-12-19
+
+### Changed
+- The EQ and compressor preset picker is now a dropdown (`PILIH`) instead of `−` / `+` buttons: the list opens upwards over the page, the wheel scrolls it when it is longer than nine entries, and clicking an entry applies it. Clicking anywhere else closes it.
+
 ## v1.9.0 - 2026-12-19
 
 ### Added
