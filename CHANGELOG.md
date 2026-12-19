@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.7.3 - 2026-12-19
+
+### Changed
+- The executables now carry "Kamar Musik Studio Production" as their `CompanyName` metadata. This shows in the file properties; the SmartScreen "Unknown publisher" line needs a code-signing certificate.
+
 ## v1.7.2 - 2026-12-19
 
 ### Changed
