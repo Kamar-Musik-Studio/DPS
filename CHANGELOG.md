@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.7.7 - 2026-12-19
+
+### Changed
+- Hot-swap staging copies and `.old` backups now live in `%LOCALAPPDATA%\PhoenixStereo\staged`, so the main folder always shows only the canonical `phoenix_stereo_hook.dll`. The staging folder is cleaned at the next start.
+
 ## v1.7.6 - 2026-12-19
 
 ### Changed
