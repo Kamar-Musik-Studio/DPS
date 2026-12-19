@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.9.0 - 2026-12-19
+
+### Added
+- More built-in presets: the EQ now has 10 (added ASMR, Gaming, Rock, Lo-Fi, Telepon) and the compressor 8 (added Podcast, ASMR, Stream, Limit).
+- Mouse wheel over the EQ page nudges the Q of the selected band, so it no longer has to be clicked button by button.
+
 ## v1.8.0 - 2026-12-19
 
 ### Added
