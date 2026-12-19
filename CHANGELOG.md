@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.8.0 - 2026-12-19
+
+### Added
+- EQ and compressor presets can now be saved: `SAVE` stores the current settings as `Custom N` in `presets.txt` next to the INI, and the `−` / `+` buttons cycle through built-in and saved presets.
+- `DEL` removes the selected saved preset. It is greyed out for built-in presets (they live in code and can never be deleted) and a saved one needs a second click within 3 seconds to confirm.
+
 ## v1.7.7 - 2026-12-19
 
 ### Changed
