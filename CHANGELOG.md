@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.7.2 - 2026-12-19
+
+### Changed
+- Releases now publish only `DPS.exe`. The hook DLL is embedded in the launcher and the in-app updater extracts it from the downloaded `DPS.exe` before hot-swapping, so the update flow is unchanged. If extraction fails, the launcher runs as before.
+
 ## v1.7.1 - 2026-12-19
 
 ### Fixed

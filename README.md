@@ -59,7 +59,7 @@ research notes and what a port would take.
 
 1. Download **[`DPS.exe` (latest)](https://github.com/Kamar-Musik-Studio/DPS/releases/latest/download/DPS.exe)**,
    or pick a version from the **[Releases](https://github.com/Kamar-Musik-Studio/DPS/releases)** page.
-   `DPS.exe` is all you need - `phoenix_stereo_hook.dll` is only used by the in-app updater.
+   `DPS.exe` is all you need.
 2. Run it and accept the UAC prompt. It closes the running Discord clients, installs the payload, injects, and reopens the same clients.
 3. In Discord, open **Settings → Voice & Video** and set the **Input Profile**
    to `Studio` (pure audio, no processing). Nothing else is needed - DPS also
