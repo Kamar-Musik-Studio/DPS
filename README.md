@@ -2,9 +2,7 @@
 
 <img src="assets/icon.png" width="64" alt="DPS icon" />
 
-# DPS
-
-**D**iscord **P**hoenix **S**tereo
+# DPS - Discord Phoenix Stereo
 
 True stereo microphone for Discord Phoenix on Windows.
 
