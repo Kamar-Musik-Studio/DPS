@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.7.4 - 2026-12-19
+
+### Changed
+- At startup the hook deletes the hook copies and `.old` backups left behind by earlier hot swaps, keeping only the current version's file. Files still mapped by a running Discord process are skipped until the next start.
+
 ## v1.7.3 - 2026-12-19
 
 ### Changed
