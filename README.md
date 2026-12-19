@@ -6,6 +6,7 @@
 
 True stereo microphone for Discord Phoenix on Windows.
 
+[![Download DPS.exe](https://img.shields.io/badge/download-DPS.exe-FF5A1F?style=flat-square&logo=windows&logoColor=white)](https://github.com/Kamar-Musik-Studio/DPS/releases/latest/download/DPS.exe)
 [![Platform](https://img.shields.io/badge/platform-Windows%20x64-FF5A1F?style=flat-square)](#)
 [![Discord](https://img.shields.io/badge/Discord-Phoenix-5865F2?style=flat-square&logo=discord&logoColor=white)](#)
 [![Codec](https://img.shields.io/badge/Opus-stereo%20384k-FF5A1F?style=flat-square)](#)
@@ -56,7 +57,9 @@ research notes and what a port would take.
 
 ## Download and use
 
-1. Get `DPS.exe` from the **[Releases](https://github.com/Kamar-Musik-Studio/DPS/releases)** page.
+1. Download **[`DPS.exe` (latest)](https://github.com/Kamar-Musik-Studio/DPS/releases/latest/download/DPS.exe)**,
+   or pick a version from the **[Releases](https://github.com/Kamar-Musik-Studio/DPS/releases)** page.
+   `DPS.exe` is all you need - `phoenix_stereo_hook.dll` is only used by the in-app updater.
 2. Run it and accept the UAC prompt. It closes the running Discord clients, installs the payload, injects, and reopens the same clients.
 3. In Discord, open **Settings → Voice & Video** and set the **Input Profile**
    to `Studio` (pure audio, no processing). Nothing else is needed - DPS also
