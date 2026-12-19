@@ -57,17 +57,11 @@ any stereo effect.
 
 1. Get `DPS.exe` from the **[Releases](https://github.com/Kamar-Musik-Studio/DPS/releases)** page.
 2. Run it and accept the UAC prompt. It closes the running Discord clients, installs the payload, injects, and reopens the same clients.
-3. In Discord, open **Settings → Voice & Video**. DPS already bypasses Discord's
-   own audio processing, so the important one is the input profile - the rest
-   matters only if you turn that bypass off:
-
-   | Setting | Value |
-   | --- | --- |
-   | Input Profile | `Custom` |
-   | Noise Suppression | `None` |
-   | Echo Cancellation | `Off` |
-   | Automatic Gain Control | `Off` |
-   | Bypass System Audio Input Processing | `On` |
+3. In Discord, open **Settings → Voice & Video** and set the **Input Profile**
+   to `Studio` (pure audio, no processing). Nothing else is needed - DPS also
+   bypasses Discord's audio processing on top of that, so no processing runs at
+   all. If you prefer `Custom`, turn Noise Suppression, Echo Cancellation and
+   Automatic Gain Control off.
 
 4. Join (or rejoin) a voice channel. `Alt+Shift+S` shows or hides the overlay.
 
@@ -123,9 +117,8 @@ the running Discord. Rejoin voice afterwards to re-create the encoder.
 
 - **Overlay not visible** - press `Alt+Shift+S`, make sure Discord Phoenix is
   running, then run `DPS.exe` again.
-- **No stereo** - check the Windows recording device is 2ch/48 kHz and Input
-  Profile is `Custom`. If you disabled the APM bypass, also turn noise
-  suppression / echo cancellation / AGC off.
+- **No stereo** - check the Windows recording device is 2ch/48 kHz and the
+  Input Profile is `Studio` (or `Custom` with all processing off).
 - **Discord won't start after using DPS** - close all Discord windows, then run
   `DPS.exe` again. To disable injection completely, create an empty file named
   `disable_hook` in `%LocalAppData%\PhoenixStereo`.
