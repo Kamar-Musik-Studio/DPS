@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.7.1 - 2026-12-19
+
+### Fixed
+- The input monitor turned the signal into mono when moved: the selected channel was copied to both ears. It is now a real stereo balance slider - moving left attenuates the right channel (full left mutes it) and vice versa - with a percentage readout (`KIRI` / `KANAN`) and a dead zone around the centre.
+
 ## v1.7.0 - 2026-12-19
 
 ### Added
