@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.9.2 - 2026-12-19
+
+### Fixed
+- Toggling the EQUALIZER or COMPRESSOR switch (and stepping compressor parameters) changed the config without repainting the overlay, so the switch only appeared to turn on after some other event, like hovering a button. Every committed config change now repaints, and opening or closing a preset dropdown does too.
+
 ## v1.9.1 - 2026-12-19
 
 ### Changed
