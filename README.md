@@ -144,3 +144,4 @@ the running Discord. Rejoin voice afterwards to re-create the encoder.
 
 The documentation in this repository is MIT - see [LICENSE](LICENSE).
 The DPS application itself is proprietary: its source code is not published.
+See [NOTICE](NOTICE) for details.
