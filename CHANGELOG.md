@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.11.0 - 2026-12-22
+
+### Removed
+- The reverb feature (added in v1.10.0) is gone: its DSP, the `REVERB` overlay page and the `reverb` INI key. The FX chain is EQ and compressor only again, and the navigation is back to two buttons.
+
 ## v1.10.2 - 2026-12-22
 
 ### Fixed
