@@ -35,6 +35,8 @@ any stereo effect.
 
 ## What it does
 
+- Injects a hook DLL into Discord's process and hooks the audio functions of
+  Discord's voice engine in memory. No Discord file is modified.
 - Keeps microphone capture stereo (2 channels, 48 kHz)
 - Sends stereo Opus at a configurable bitrate (384 kbps by default)
 - True-peak limiter (`LIMIT`), acoustic echo canceller (`AEC`) and APM bypass
@@ -45,6 +47,9 @@ any stereo effect.
   to test each side
 - Docked overlay with live L/R meters, `Alt+Shift+S` to show or hide
 - Updates itself in place - no Discord restart since v1.5.2
+
+Since v1.9.3 it runs without administrator rights. It only needs elevation if
+Discord itself is running as administrator.
 
 ## Supported
 
@@ -61,7 +66,9 @@ research notes and what a port would take.
 1. Download **[`DPS.exe` (latest)](https://github.com/Kamar-Musik-Studio/DPS/releases/latest/download/DPS.exe)**,
    or pick a version from the **[Releases](https://github.com/Kamar-Musik-Studio/DPS/releases)** page.
    `DPS.exe` is all you need.
-2. Run it and accept the UAC prompt. It closes the running Discord clients, installs the payload, injects, and reopens the same clients.
+2. Run it. It closes the running Discord clients, installs the payload, injects,
+   and reopens the same clients. No administrator prompt appears unless Discord
+   itself runs elevated.
 3. In Discord, open **Settings → Voice & Video** and set the **Input Profile**
    to `Studio` (pure audio, no processing). Nothing else is needed - DPS also
    bypasses Discord's audio processing on top of that, so no processing runs at
@@ -73,9 +80,37 @@ research notes and what a port would take.
 ### Updating
 
 When a newer release exists, the overlay footer shows
-`UPDATE vX.Y.Z - klik untuk pasang`. Click it and DPS replaces itself in place:
-Discord stays open (v1.5.2 and newer) and you only rejoin voice. Older installs
-restart Discord once.
+`UPDATE vX.Y.Z - klik untuk pasang`. It is detected automatically while Discord
+runs. Click it and DPS replaces itself in place: Discord stays open (v1.5.2 and
+newer) and you only rejoin voice. Older installs restart Discord once.
+
+## Network connections
+
+DPS has no telemetry and never sends your audio anywhere except through
+Discord's own voice connection. The only connections it makes are:
+
+| When | Address | What is sent |
+| --- | --- | --- |
+| While Discord runs, every 10 s | `https://github.com/Kamar-Musik-Studio/DPS/releases.atom` | A plain HTTPS GET for the release list. No account, device or audio data. |
+| When you click `UPDATE` | `https://github.com/Kamar-Musik-Studio/DPS/releases/download/<version>/DPS.exe` | A plain HTTPS GET of the new build. |
+
+Both go to GitHub. Nothing else is contacted - no analytics, no Discord API,
+no third-party servers.
+
+## Risks and removal
+
+- **Discord account**: modifying the Discord client can be treated as a Terms
+  of Service violation, and account sanctions are possible. Use it at your own
+  risk.
+- **Antivirus**: an unsigned tool that injects code into another process is
+  often flagged heuristically. DPS is not malware, but only run builds from
+  this repository's Releases page.
+- **Removing DPS**: close Discord, remove `DiscordPhoenixStereo` from the
+  Windows startup list (Task Manager → Startup apps), end `phoenix-stereo.exe`,
+  then delete `%LOCALAPPDATA%\PhoenixStereo`. No Discord file needs repairing
+  because none is modified - just start Discord normally.
+- **Quick disable**: create an empty file named `disable_hook` in
+  `%LOCALAPPDATA%\PhoenixStereo` to stop injection without deleting anything.
 
 ## Overlay controls
 
@@ -96,8 +131,9 @@ restart Discord once.
 ## FAQ
 
 **Does it modify Discord?**
-No. DPS works in memory only - no Discord file is patched, and no network or
-account access is involved.
+No. DPS works in memory only - no Discord file is patched. It does not access
+your Discord account either; the only network use is the GitHub update check
+(see Network connections).
 
 **Does it work with normal Discord?**
 No. It targets **Discord Phoenix** (the new client). Regular Electron Discord
