@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.11.1 - 2026-12-22
+
+### Fixed
+- The `EQUALIZER` and `COMPRESSOR` switches could not be turned off: their click handlers were removed by mistake during the reverb cleanup. Added a regression test that toggles both switches on and off.
+
 ## v1.11.0 - 2026-12-22
 
 ### Removed
