@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.10.2 - 2026-12-22
+
+### Fixed
+- The install folder resolution now skips any number of nested `staged` folders, not only one, so installs that already nested two levels deep return to the main folder again. Added a unit test for the nested case.
+
 ## v1.10.1 - 2026-12-22
 
 ### Fixed
