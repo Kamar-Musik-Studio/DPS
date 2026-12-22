@@ -112,6 +112,24 @@ no third-party servers.
 - **Quick disable**: create an empty file named `disable_hook` in
   `%LOCALAPPDATA%\PhoenixStereo` to stop injection without deleting anything.
 
+### Risk notice
+
+This notice is shown before the first use, in English and Indonesian:
+
+> This app is not designed to read, store or send your Discord token,
+> password or account data. It modifies the Discord client (DLL injection)
+> and connects to the internet for updates or downloads. Modifying the client
+> may violate Discord's Terms of Service, and your account could be restricted
+> or blocked. Use at your own risk. Provided as is, without warranty, and not
+> affiliated with Discord.
+
+> Aplikasi ini tidak dirancang untuk membaca, menyimpan, atau mengirim token,
+> kata sandi, atau data akun Discord Anda. Aplikasi ini memodifikasi klien
+> Discord (injeksi DLL) dan terhubung ke internet untuk pembaruan atau
+> unduhan. Modifikasi klien dapat melanggar Ketentuan Layanan Discord, dan
+> akun Anda bisa dibatasi atau diblokir. Gunakan atas risiko sendiri.
+> Disediakan apa adanya, tanpa jaminan, dan tidak berafiliasi dengan Discord.
+
 ## Overlay controls
 
 | Control | What it does |
