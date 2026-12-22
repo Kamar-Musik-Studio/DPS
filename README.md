@@ -43,6 +43,8 @@ any stereo effect.
 - Parametric EQ: peak / low shelf / high shelf / low pass / high pass, editable
   gain and Q, presets
 - Compressor with presets and a live gain-reduction meter
+- Reverb with mix, decay, pre-delay, size, damping, bass multiplier,
+  diffusion, modulation, high/low cut and stereo width
 - Built-in gain boost (-12 to +30 dB) and a balance monitor (L · stereo · R)
   to test each side
 - Docked overlay with live L/R meters, `Alt+Shift+S` to show or hide
@@ -142,6 +144,7 @@ This notice is shown before the first use, in English and Indonesian:
 | Balance slider | Attenuates the opposite side; `KIRI` / `KANAN` percent readout. Double click resets to stereo |
 | `EQ` | EQ page: click the curve to add a band, click a dot to select it, edit type / gain / Q, apply presets |
 | `COMP` | Compressor page: threshold, ratio, attack, release, makeup, presets, GR meter |
+| `REVERB` | Reverb page: mix, decay, pre-delay, size, damping, bass, diffusion, mod depth. High/low cut, mod rate and width stay in the INI `reverb` key |
 | `UPDATE` line | Appears when a newer release exists; installs in place |
 | `?` | Built-in help page |
 | `−` / `×` | Collapse to a small badge / hide |

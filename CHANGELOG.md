@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.10.0 - 2026-12-22
+
+### Added
+- Reverb in the FX chain with a new `REVERB` overlay page (navigation is now EQ / COMP / REVERB): mix, decay, pre-delay, size, damping, bass multiplier, diffusion and modulation depth. High cut, low cut, mod rate and width are stored in the `reverb` INI key.
+- Reverb presets are not included yet; all parameters are saved with the rest of the config.
+
 ## v1.9.3 - 2026-12-22
 
 ### Changed
