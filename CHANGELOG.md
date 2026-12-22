@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.11.2 - 2026-12-22
+
+### Changed
+- The current settings are flushed to the INI right before a hot swap, so nothing configured is lost during an update.
+- Release notes and Discord announcements are written in English from now on (the CHANGELOG already was).
+
 ## v1.11.1 - 2026-12-22
 
 ### Fixed
