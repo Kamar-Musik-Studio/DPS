@@ -10,7 +10,7 @@ True stereo microphone for Discord Phoenix on Windows.
 [![Platform](https://img.shields.io/badge/platform-Windows%20x64-FF5A1F?style=flat-square)](#)
 [![Discord](https://img.shields.io/badge/Discord-Phoenix-5865F2?style=flat-square&logo=discord&logoColor=white)](#)
 [![Codec](https://img.shields.io/badge/Opus-stereo%20384k-FF5A1F?style=flat-square)](#)
-[![License](https://img.shields.io/badge/license-MIT-8C8C8C?style=flat-square)](#)
+[![License](https://img.shields.io/badge/license-docs%20MIT-8C8C8C?style=flat-square)](LICENSE)
 [![Server](https://img.shields.io/badge/Discord-join%20server-5865F2?style=flat-square&logo=discord&logoColor=white)](https://discord.gg/CVN2e4H54A)
 
 </div>
@@ -142,4 +142,5 @@ the running Discord. Rejoin voice afterwards to re-create the encoder.
 
 ## License
 
-MIT
+The documentation in this repository is MIT - see [LICENSE](LICENSE).
+The DPS application itself is proprietary: its source code is not published.

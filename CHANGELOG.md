@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.9.3 - 2026-12-22
+
+### Changed
+- The launcher and the control panel no longer request administrator rights (`asInvoker`): they only touch `%LOCALAPPDATA%` and the user's own Discord processes, so there is no UAC prompt.
+- The in-app updater starts the launcher without elevation.
+- The README now states that the MIT license covers the documentation; the application itself is proprietary.
+
 ## v1.9.2 - 2026-12-19
 
 ### Fixed
