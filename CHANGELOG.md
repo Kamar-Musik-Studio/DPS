@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.10.1 - 2026-12-22
+
+### Fixed
+- After a hot swap, the newly loaded DLL resolved its working folder from the `staged` subfolder, so the overlay read and wrote a different INI and log (and later updates nested into `staged\staged`). It now always uses the main install folder.
+
 ## v1.10.0 - 2026-12-22
 
 ### Added
