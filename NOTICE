@@ -1,0 +1,16 @@
+DPS - Discord Phoenix Stereo
+Copyright (c) 2026 Kamar Musik Studio Production. All rights reserved.
+
+The DPS application (DPS.exe, the hook DLL, the launcher and the control
+panel) is proprietary software. Its source code is not published or
+distributed.
+
+The MIT license in LICENSE applies only to the documentation files in this
+repository (README, CHANGELOG, PORTING and similar text), not to the
+application binaries or to any source code of the application.
+
+Modified builds may not be redistributed. Official builds are published only
+at https://github.com/Kamar-Musik-Studio/DPS/releases.
+
+DPS is not affiliated with or endorsed by Discord Inc. "Discord" is a
+trademark of Discord Inc.
