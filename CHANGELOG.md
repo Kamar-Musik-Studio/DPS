@@ -1,5 +1,13 @@
 # Changelog
 
+## v1.11.3 - 2026-12-24
+
+### Added
+- Diagnostic startup logging in the watcher (`watcher_startup.log` next to `phoenix-stereo.exe`). Records every invocation, each early-exit reason, entry into the main loop, and a heartbeat every 60 seconds. This is the first step to finding why the watcher does not auto-start after a reboot.
+
+### Changed
+- No functional changes to audio or overlay. v1.11.3 exists to gather data on the watcher auto-start issue.
+
 ## v1.11.2 - 2026-12-22
 
 ### Changed
