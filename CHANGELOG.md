@@ -1,5 +1,13 @@
 # Changelog
 
+## v1.11.4 - 2026-12-27
+
+### Added
+- Screen-share encoder cache maintenance. The watcher now keeps Discord Phoenix's hardware-encoder cache (`hw-caps-v1.json` in each Discord channel's data folder) free of AV1 entries added through the Windows Media Foundation path (`wmf-dx11`). On systems where that path enumerates an AV1 encoder that fails to initialize (for example the Intel iGPU AV1 MFT), Discord would otherwise offer AV1 for screen share, fail to encode, and renegotiate — freezing the stream for the first seconds of every share. Working AV1 encoders of other backends (for example NVIDIA RTX 40-series) and AV1 decoding are left untouched. The maintenance runs when the watcher starts and then every 10 seconds; cleaned files are marked read-only so Discord's background re-probe cannot write the broken entries back. Set `fix_video_encoder=0` in `phoenix_stereo.ini` to disable it.
+
+### Changed
+- All remaining user-facing strings (overlay toasts, launcher, installer, watcher messages) are now in English, matching the CHANGELOG and release notes.
+
 ## v1.11.3 - 2026-12-24
 
 ### Added
