@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Disctreo - Discord Stereo (regular Discord)
+    url: https://github.com/Kamar-Musik-Studio/Disctreo
+    about: For the regular Discord client (not Phoenix), use Disctreo instead.
+  - name: Discord server
+    url: https://discord.gg/CVN2e4H54A
+    about: Ask questions or reach the author.
+  - name: Security policy
+    url: https://github.com/Kamar-Musik-Studio/DPS/blob/main/SECURITY.md
+    about: How to report a security problem without posting it publicly.

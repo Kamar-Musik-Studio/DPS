@@ -41,6 +41,12 @@ Beberapa driver iGPU Intel mendaftarkan "AV1 encoder" padahal hardware-nya hanya
 - GPU Intel yang memang bisa AV1 encode (Arc, Meteor Lake) dan model yang tidak dikenal tidak pernah disentuh.
 - Update driver bisa membuat registrasi itu kembali. Kalau screen share stutter lagi, jalankan `DPS.exe` sekali dan setujui dialog perbaikannya.
 
+## Dokumen
+
+- [SECURITY.md](SECURITY.md) - cara melaporkan masalah keamanan secara privat
+- [PRIVACY.md](PRIVACY.md) - data yang disimpan lokal dan koneksi yang dibuat
+- [TERMS.md](TERMS.md) - ketentuan penggunaan
+
 ## Koneksi jaringan
 
 Hanya ke GitHub: daftar rilis (tiap 10 detik saat Discord berjalan) dan unduhan saat klik `UPDATE`. Tidak ada telemetri dan tidak ada akses ke akun Discord.

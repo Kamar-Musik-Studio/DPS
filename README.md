@@ -137,7 +137,7 @@ no third-party servers.
 
 ### Risk notice
 
-This notice is shown before the first use, in English and Indonesian:
+The risk notice, in English and Indonesian:
 
 > This app is not designed to read, store or send your Discord token,
 > password or account data. It modifies the Discord client (DLL injection)
@@ -214,6 +214,12 @@ the running Discord. Rejoin voice afterwards to re-create the encoder.
 
 - Only Discord's audio path is touched. The UI and other Discord features are left alone.
 - Regular Discord (Electron) is not modified - it is only closed and reopened if it was running.
+
+## Documents
+
+- [SECURITY.md](SECURITY.md) - how to report a security problem privately
+- [PRIVACY.md](PRIVACY.md) - what is stored locally and which connections are made
+- [TERMS.md](TERMS.md) - terms of use
 
 ## Links
 

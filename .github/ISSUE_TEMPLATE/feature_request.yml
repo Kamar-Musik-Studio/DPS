@@ -1,0 +1,31 @@
+name: Feature request
+description: Suggest an idea or improvement for DPS
+title: "[Feature] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Do not paste your Discord token, password, cookies or any personal data.**
+  - type: textarea
+    id: problem
+    attributes:
+      label: What problem would this solve?
+      description: Describe the situation or need, not only the feature.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would you like to happen?
+    validations:
+      required: true
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives you considered (optional)
+  - type: input
+    id: version
+    attributes:
+      label: DPS version (optional)
+      placeholder: v1.11.7

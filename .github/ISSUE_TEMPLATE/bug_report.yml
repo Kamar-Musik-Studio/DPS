@@ -1,0 +1,58 @@
+name: Bug report
+description: Something in DPS does not work as expected
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **Do not paste your Discord token, password, cookies or any personal data.**
+        Redact personal paths and names from logs before posting.
+
+        Logs are in `%LOCALAPPDATA%\PhoenixStereo\`: `phoenix_stereo.log`,
+        `watcher_startup.log` and `launcher.log`.
+  - type: input
+    id: version
+    attributes:
+      label: DPS version
+      description: Shown in the overlay footer (for example v1.11.7)
+      placeholder: v1.11.7
+    validations:
+      required: true
+  - type: dropdown
+    id: channel
+    attributes:
+      label: Discord Phoenix client
+      options:
+        - Stable
+        - PTB
+        - Canary
+        - Development
+        - Not sure
+    validations:
+      required: true
+  - type: input
+    id: system
+    attributes:
+      label: Windows version and audio/GPU hardware (optional)
+      placeholder: "Windows 11 24H2 - Audient EVO8 - RTX 3050 + UHD 770"
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: What did you do, what did you expect, and what happened instead?
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Log lines
+      description: Relevant lines from phoenix_stereo.log / watcher_startup.log / launcher.log. Remove personal paths and names.
+      render: text
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: Before sending
+      options:
+        - label: This report contains no Discord token, password, cookies or other personal data.
+          required: true
