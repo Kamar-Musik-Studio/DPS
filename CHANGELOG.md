@@ -1,5 +1,18 @@
 # Changelog
 
+## v1.11.5 - 2026-12-29
+
+### Added
+- One-click screen-share encoder repair. Some Intel iGPU drivers register an "AV1 encoder" Media Foundation transform on hardware that can only decode AV1 (UHD 770/730, 11th-gen Iris Xe, ...). Discord Phoenix enumerates it, offers AV1 for Go Live, fails to encode, and stutters through a failed negotiation at every stream start - sometimes stopping the share with "No video encoder available". `DPS.exe` now detects that broken registration while Discord is closed and offers the repair:
+  - Windows asks for administrator approval only after you accept.
+  - Every removed key is exported first to `%LOCALAPPDATA%\PhoenixStereo\av1-fix-backup\<timestamp>\key-N.reg`, with a `restore-encoder-fix.bat` next to it.
+  - Only decode-only Intel iGPU families are repaired. Intel Arc / Meteor Lake (real AV1 encode) and unknown Intel models are never touched.
+- New watcher flags: `--detect-encoder-issue` (exit 0 clean, 2 fixable, 3 skipped) and `--fix-screen-share`.
+
+### Fixed
+- The last remaining Indonesian strings in the overlay (`LEFT` / `RIGHT` balance readout, update line, help page, mono toast) and in the control panel are now English.
+- The encoder repair verifies backups by the written file and deletions by querying the registry, so its log is correct on non-English Windows too.
+
 ## v1.11.4 - 2026-12-27
 
 ### Added

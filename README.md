@@ -80,9 +80,32 @@ research notes and what a port would take.
 ### Updating
 
 When a newer release exists, the overlay footer shows
-`UPDATE vX.Y.Z - klik untuk pasang`. It is detected automatically while Discord
+`UPDATE vX.Y.Z - click to install`. It is detected automatically while Discord
 runs. Click it and DPS replaces itself in place: Discord stays open (v1.5.2 and
 newer) and you only rejoin voice. Older installs restart Discord once.
+
+## Screen share fix (broken Intel AV1 encoder)
+
+Some Intel iGPU drivers register an "AV1 encoder" Media Foundation transform on
+hardware that can only *decode* AV1 (UHD 770/730, 11th-gen Iris Xe, ...).
+Discord Phoenix enumerates it, offers AV1 for Go Live, fails to encode, and
+stutters through a failed negotiation at every stream start - sometimes stopping
+the share with `No video encoder available`.
+
+- Since v1.11.4 the background watcher keeps Discord's on-disk encoder cache
+  free of those entries (no administrator rights needed). Set
+  `fix_video_encoder=0` in `%LOCALAPPDATA%\PhoenixStereo\phoenix_stereo.ini`
+  to disable it.
+- Since v1.11.5 `DPS.exe` also detects the broken registration while Discord is
+  closed and offers a one-click repair. Windows asks for administrator approval
+  only after you accept. Before anything is removed, every key is exported to
+  `%LOCALAPPDATA%\PhoenixStereo\av1-fix-backup\<timestamp>\key-N.reg` and a
+  `restore-encoder-fix.bat` is written next to the backups. Intel GPUs with real
+  AV1 encode (Arc, Meteor Lake) and unknown models are never touched.
+- A driver update can re-create the registration. If screen share stutters
+  again, run `DPS.exe` once and accept the repair dialog.
+- Command line: `phoenix-stereo.exe --detect-encoder-issue` (exit codes: 0
+  clean, 2 fixable, 3 skipped) and `phoenix-stereo.exe --fix-screen-share`.
 
 ## Network connections
 
@@ -139,7 +162,7 @@ This notice is shown before the first use, in English and Indonesian:
 | `AEC` | Acoustic echo cancellation using the speaker loopback |
 | `CBR 384k` / `VBR 64-384k` | Constant or variable bitrate |
 | `GAIN` slider + presets | Send volume (-12 to +30 dB) |
-| Balance slider | Attenuates the opposite side; `KIRI` / `KANAN` percent readout. Double click resets to stereo |
+| Balance slider | Attenuates the opposite side; `LEFT` / `RIGHT` percent readout. Double click resets to stereo |
 | `EQ` | EQ page: click the curve to add a band, click a dot to select it, edit type / gain / Q, apply presets |
 | `COMP` | Compressor page: threshold, ratio, attack, release, makeup, presets, GR meter |
 | `UPDATE` line | Appears when a newer release exists; installs in place |
@@ -183,6 +206,9 @@ the running Discord. Rejoin voice afterwards to re-create the encoder.
 - **Discord won't start after using DPS** - close all Discord windows, then run
   `DPS.exe` again. To disable injection completely, create an empty file named
   `disable_hook` in `%LocalAppData%\PhoenixStereo`.
+- **Screen share stutters at the start or says `No video encoder available`**
+  - see [Screen share fix](#screen-share-fix-broken-intel-av1-encoder). Run
+  `DPS.exe` once and accept the repair dialog.
 
 ## Notes
 

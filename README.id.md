@@ -32,6 +32,15 @@ Versi lengkap dan terbaru ada di [README.md](README.md) (Bahasa Inggris).
 
 Tutup Discord, hapus entri startup `DiscordPhoenixStereo`, akhiri `phoenix-stereo.exe`, lalu hapus `%LOCALAPPDATA%\PhoenixStereo`. Tidak ada file Discord yang perlu diperbaiki karena tidak ada yang diubah - cukup jalankan Discord seperti biasa.
 
+## Perbaikan screen share (encoder AV1 Intel yang rusak)
+
+Beberapa driver iGPU Intel mendaftarkan "AV1 encoder" padahal hardware-nya hanya bisa *decode* AV1 (UHD 770/730, Iris Xe generasi 11, dst.). Discord Phoenix menawarkan AV1 untuk Go Live, gagal encode, lalu stutter di setiap awal share - kadang berhenti dengan pesan `No video encoder available`.
+
+- Sejak v1.11.4 watcher menjaga cache encoder Discord tetap bersih otomatis (tanpa hak admin). Isi `fix_video_encoder=0` di `%LOCALAPPDATA%\PhoenixStereo\phoenix_stereo.ini` untuk mematikan.
+- Sejak v1.11.5 `DPS.exe` juga mendeteksi registrasi rusak itu saat Discord tertutup dan menawarkan perbaikan sekali klik. Windows meminta izin administrator hanya setelah kamu setuju. Sebelum dihapus, semua key di-backup ke `%LOCALAPPDATA%\PhoenixStereo\av1-fix-backup\<timestamp>\key-N.reg` beserta `restore-encoder-fix.bat`.
+- GPU Intel yang memang bisa AV1 encode (Arc, Meteor Lake) dan model yang tidak dikenal tidak pernah disentuh.
+- Update driver bisa membuat registrasi itu kembali. Kalau screen share stutter lagi, jalankan `DPS.exe` sekali dan setujui dialog perbaikannya.
+
 ## Koneksi jaringan
 
 Hanya ke GitHub: daftar rilis (tiap 10 detik saat Discord berjalan) dan unduhan saat klik `UPDATE`. Tidak ada telemetri dan tidak ada akses ke akun Discord.
