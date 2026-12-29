@@ -1,5 +1,16 @@
 # Changelog
 
+## v1.11.7 - 2026-12-29
+
+### Fixed
+- AEC never started: the render-loopback mix format (`WAVE_FORMAT_EXTENSIBLE`, 32-bit float - the standard WASAPI shared-mode format) was parsed through a 20-byte copy of `WAVEFORMATEX`, so the SubFormat GUID at offset 24 was garbage. Every attempt was rejected with `AEC: unsupported loopback format tag=65534 bits=32 ch=2`. The parser now reads from the full `GetMixFormat` buffer.
+- The AEC reference now follows the output device Discord actually plays voice on (read from `device_prefs.json`), falling back to the Windows default output.
+- Delay estimation rewritten: energy envelopes correlate ~1.0 for steady content, so the estimator now uses normalized cross-correlation of the downsampled (1.5 kHz) mic and reference waveforms over a 341 ms window, searching 0-400 ms, locking after ~0.75 s and re-checking every 0.2 s, with hysteresis, a two-win debounce and a one-sample downward bias so the filter only needs non-negative lags.
+- Filter weights are only reset when the delay moves more than 10 ms.
+
+### Added
+- AEC tests: reference-ring alignment, echo cancellation at 25/30/45/90/95/150 ms delays, double-talk, `WAVE_FORMAT_EXTENSIBLE` parsing, Discord output-device parsing, plus two ignored live tests (real loopback capture, COM `GetDevice`).
+
 ## v1.11.6 - 2026-12-29
 
 ### Fixed
