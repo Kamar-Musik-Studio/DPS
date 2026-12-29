@@ -1,5 +1,18 @@
 # Changelog
 
+## v1.11.6 - 2026-12-29
+
+### Fixed
+- AEC (acoustic echo cancellation) did not cancel the other side's voice from the microphone:
+  - The speaker-loopback ring buffer returned the oldest sample (2 s old) for delay 0 instead of the newest, so the automatic speaker -> microphone delay estimation correlated against stale audio.
+  - Every microphone sample in a frame used the same fixed reference sample, holding the reference constant for the whole 10-20 ms frame and preventing the NLMS filter from modelling the echo.
+  - The delay estimator could underflow (`env_pos + ENV_SLOTS - 1 - k - lag`) when `lag` was larger than the remaining envelope history, panicking in debug builds and reading wrong slots in release builds.
+  - During double talk (local voice detected) the raw microphone was passed through unchanged, so other people's voices leaked back into the microphone. The echo estimate is now always subtracted; only the filter adaptation is frozen during double talk.
+- Delay estimation now normalizes each lag separately, searches up to 400 ms (covers Bluetooth headsets) and uses a 96-block envelope ring so the correlation window never wraps.
+
+### Added
+- AEC unit tests with synthetic echo: reference ring alignment, echo cancellation at 30/40/90/150 ms delays, and double-talk behaviour.
+
 ## v1.11.5 - 2026-12-29
 
 ### Added
